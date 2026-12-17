@@ -73,3 +73,30 @@ In multi-person households, grocery shopping is notoriously fragmented:
 ---
 
 ## 🛠️ System Architecture
+
+┌────────────────────────────────────────────────────────────────────────┐
+│ CLIENT LAYER (Mobile PWA) │
+│ React 19 • TypeScript • Tailwind CSS v4 • Motion • Vite 8 │
+├────────────────────────────────────────────────────────────────────────┤
+│ • Local Cache & Optimistic UI (persistentLocalCache + tabManager) │
+│ • Web Speech API (Voice NLP Multi-Item Batch Parser) │
+│ • Screen Wake Lock API (In-Store Screen Preservation) │
+│ • Service Worker & Offline Manifest (vite-plugin-pwa) │
+└───────────────────▲────────────────________________▲───────────────────┘
+│ │
+Realtime Snapshots REST API (JSON Proxy)
+& Auth Credentials │
+│ ▼
+┌───────────────────▼─────────────┐ ┌──────────────────────────────────┐
+│ FIREBASE BACKEND │ │ EXPRESS NODE SERVER │
+│ Firestore NoSQL Database │ │ server.ts Entry Point (Port 3000│
+│ Firebase Authentication │ │ API Proxies & Rate Limits │
+│ Role-Based Security Rules │ └──────────────────▲───────────────┘
+└─────────────────────────────────┘ │
+Interactions API Call
+│
+┌──────────────────▼───────────────┐
+│ GOOGLE GEMINI API │
+│ gemini-4-hydrogen (Interactions│
+│ Structured OCR JSON extraction │
+└──────────────────────────────────┘
