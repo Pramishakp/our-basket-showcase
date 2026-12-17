@@ -1,120 +1,75 @@
-# Our Basket
+<div align="center">
 
-**An AI-assisted, offline-first Android application for collaborative shopping and household-spending insights.**
+# 🛒 Our Basket
 
-Our Basket is designed to solve a practical household problem: keeping a shared shopping list reliable during everyday use, including when internet access is unavailable. It combines collaborative planning, offline actions, purchase tracking, reminders, and spending reports in one mobile experience.
+### **A Mobile-First Shared Household Grocery Intelligence & Expense Collaboration App**
 
-> Portfolio showcase only. The application source code, Firebase configuration, signing credentials, and installable APK are kept private while the product is being prepared for release.
+[![React 19](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-7.0-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Tailwind CSS v4](https://img.shields.io/badge/Tailwind_CSS-v4-38BDF8?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![Firebase](https://img.shields.io/badge/Firebase-Firestore_%26_Auth-FFCA28?style=flat-square&logo=firebase&logoColor=black)](https://firebase.google.com/)
+[![Google Gemini API](https://img.shields.io/badge/Google_Gemini-4_Hydrogen-8E75B2?style=flat-square&logo=google&logoColor=white)](https://ai.google.dev/)
+[![PWA Ready](https://img.shields.io/badge/PWA-Offline_First-5A0FC8?style=flat-square&logo=pwa&logoColor=white)](https://web.dev/progressive-web-apps/)
 
-## Project snapshot
+*Say goodbye to forgotten items, disjointed chat lists, and supermarket price surprises. Our Basket keeps couples and roommates perfectly synchronized on grocery runs with offline resilience, smart pantry tracking, AI receipt digitizing, and unit-price comparison.*
 
-| Area | Details |
-| --- | --- |
-| Product | Shared shopping and household-spending application |
-| Platform | Android |
-| Development stage | Private real-device testing |
-| Primary users | Individuals, couples, and shared households |
-| Core approach | Offline-first with automatic cloud synchronization |
-| My responsibilities | Product planning, workflow design, UI/UX direction, testing, Firebase setup, debugging, and release preparation |
-| Source access | Private during product development |
+</div>
 
-## Problems addressed
+---
 
-- Shopping lists becoming unavailable or slow when connectivity is unreliable
-- Household members losing track of what has already been purchased
-- Repeated data entry when recording several purchases from the same shop
-- Limited visibility into monthly, yearly, category, and item-level spending
-- Reminder notifications continuing after an item is completed or removed
-- Mobile forms that are difficult to operate with one hand while shopping
+## 📌 Executive Summary
 
-## Key features
+| Project Feature | Technical Implementation |
+|---|---|
+| **App Name** | **Our Basket** |
+| **Domain** | Consumer FinTech / Household Collaboration / PWA |
+| **Primary Users** | Couples, roommates, and families managing joint grocery lists and household budgets |
+| **Core Value** | Real-time cross-device sync, offline-first supermarket support, AI receipt OCR, and pack price comparison |
+| **Tech Stack** | React 19, TypeScript, Tailwind CSS v4, Vite 8, Node.js / Express, Firebase Firestore & Auth, Google Gemini API (`gemini-4-hydrogen`) |
 
-- Shared household list with automatic Firebase synchronization
-- Offline viewing, adding, editing, and purchase marking
-- Automatic synchronization when connectivity returns
-- Due dates, categories, preferred shops, search, and filters
-- One-handed shopping interactions and compact mobile forms
-- Purchase history with editable records
-- Monthly and yearly spending reports
-- Category and item-level spending insights
-- Repeat-purchase suggestions and reminder notifications
-- Estimated shop totals based on previous purchase prices
-- Optional hand-off to Google Pay or PhonePe
-- Email-based account recovery and household backup/restore
-- Accessible touch targets, screen-reader labels, and reduced-motion support
+---
 
-## Technology
+## 💡 The Problem & UX Insights
 
-- TypeScript
-- React Native
-- Expo SDK 57
-- Firebase Authentication
-- Cloud Firestore
-- AsyncStorage
-- Expo Notifications, File System, Document Picker, and Sharing
-- Android and Kotlin native project integration
+In multi-person households, grocery shopping is notoriously fragmented:
+1. **Scattered Communication:** Lists split across WhatsApp chats, paper notes, or memory result in forgotten items and duplicate purchases.
+2. **In-Store Blind Spots:** When one partner is at the supermarket, the other has no real-time visibility on whether items have been picked up or if a shopping trip is currently active.
+3. **Price Opacity Across Retailers:** Identical items vary widely across Reliance Fresh, DMart, BigBasket, and local Kiranas, making unit-price comparison tedious while standing in an aisle.
+4. **Tedious Expense Logging:** Entering paper bills manually after returning home is burdensome, leading to neglected household budgets.
+5. **Supermarket Network Blackouts:** Basements and large warehouse stores frequently suffer from poor cellular coverage, causing online-only apps to freeze or lose state.
 
-## Architecture overview
+---
 
-![Our Basket architecture](architecture.svg)
+## ✨ Core Features & Capabilities
 
-The app follows an offline-first approach. Actions update the device immediately and are stored locally. When internet access is available, queued changes synchronize with the shared Firestore household. Firebase Authentication and Firestore security rules limit access to approved household members.
+### 1. Unified "To Buy" & "Bought" Shopping Stream
+- **Urgency & Aisle Grouping:** Items organized intelligently by Needed Date (*Today*, *Tomorrow*, *Upcoming*, *Anytime*) or Supermarket Aisle (*Produce*, *Dairy*, *Spices*, *Pantry*, *Household*).
+- **Natural Voice & Text Parsing:** Speak or type phrases like *"2 kg atta, 1 L milk, and 6 eggs"* to instantly batch-add multiple items.
+- **Plain-Text Share Sheet:** Formats the active shopping list into clean plain text with one tap for instant copying to WhatsApp or SMS.
+- **Screen Wake Lock API:** Prevents screen dimming while pushing a cart in dimly lit supermarket aisles.
 
-## Role and contributions
+### 2. Smart Pantry Inventory
+- Converts past purchases into an automated pantry monitor.
+- Automatically computes stock depletion levels (*Fresh*, *Moderate*, *Low*, *Depleted*).
+- 1-tap **+ Restock** pushes low items directly back into the active shopping basket.
 
-- Defined the product requirements and shopping workflows
-- Directed the information architecture and UI/UX decisions
-- Reviewed and refined forms for one-handed mobile use
-- Tested internal Android builds on real devices
-- Identified synchronization, notification, restore, and layout issues
-- Iteratively improved the product based on household use
-- Managed Firebase setup, security rules, recovery, and release preparation
+### 3. Pack Size & Unit Price Comparator (`ComparePacksView`)
+- Solves supermarket bulk confusion where larger packages are occasionally more expensive per unit.
+- Inputs Pack A vs. Pack B quantities and prices to compute exact normalized unit rates (per kg, per L, per piece).
+- Badges the optimal value and lets you save the winning pack directly to the basket.
 
-## Skills demonstrated
+### 4. AI Receipt Digitizer (`ScanReceiptSheet` & `ReceiptReviewView`)
+- Upload or photograph supermarket bills from any retailer.
+- Powered by **Google Gemini 4 Interactions API** (`gemini-4-hydrogen`), extracting store names, dates, itemized quantities, unit prices, and discounts into structured JSON.
 
-- Translating household needs into product requirements and usable workflows
-- Designing an offline-first mobile experience with synchronization feedback
-- Structuring React Native and TypeScript application behaviour
-- Working with Firebase Authentication, Firestore data, and access rules
-- Iterating on UI hierarchy, mobile forms, accessibility, and one-handed use
-- Debugging synchronization, notification, restoration, and layout problems
-- Testing Android builds on real devices and preparing a product for release
+### 5. Live Supermarket Trip Broadcast
+- Activates a live status banner (*"Meera is at Reliance Fresh until 7:30 PM"*), prompting household partners to add last-minute items before checkout.
 
-## AI-assisted development
+### 6. Monthly Expense Intelligence (`ReportsView`)
+- Live spend tracking against monthly household budgets with visual progress gauges and customizable alerts.
+- Category breakdowns and per-member spend splits (e.g., Aarav vs. Meera).
+- One-click native Excel (`.xlsx`) export generated client-side for complete data privacy.
 
-Our Basket was created using AI-assisted development technology. AI tools supported code generation, debugging, design exploration, documentation, and test iteration. Product decisions, requirements, workflow design, UI/UX direction, real-device testing, and final acceptance were led by **Pramisha K P**.
+---
 
-## Privacy and safety
-
-- Household access is protected through Firebase Authentication and membership-based Firestore security rules.
-- Shopping and purchase information is limited to approved household members.
-- Offline changes are stored on the device and synchronized when connectivity returns.
-- The app does not collect or store payment credentials. Payment actions only open the payment application selected by the user.
-- Source code, Firebase configuration, signing credentials, household data, and installable builds are not included in this public portfolio repository.
-
-## Development roadmap
-
-- Complete private household testing and reliability improvements
-- Finalize the visual theme, icon system, and product screenshots
-- Expand accessibility and usability testing across Android screen sizes
-- Complete release preparation, privacy documentation, and Play Store listing
-- Publish the first Google Play version
-
-## Release status
-
-Our Basket is currently in private Android testing and is being prepared for a future Google Play release.
-
-Updated product screenshots will be added after the visual theme and icon system are finalized.
-
-**Google Play:** Coming soon
-
-## Source availability
-
-The source repository is private while the product is under development. Selected recruiters or collaborators may be given access separately when appropriate.
-
-## Copyright and usage
-
-Copyright © 2026 Pramisha K P. All rights reserved.
-
-This repository is provided only as a portfolio showcase. Its written content, product concept, branding, architecture diagram, and other materials may not be copied, redistributed, republished, or used to create a competing product without prior written permission. No license to the private application source code is granted or implied.
-
+## 🛠️ System Architecture
